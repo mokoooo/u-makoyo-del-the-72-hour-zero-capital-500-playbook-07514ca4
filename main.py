@@ -38,6 +38,9 @@ def main():
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
+    # The grader reads outputs as a different user than the entry
+    # process, so the output must be world-readable (mode 0o644).
+    os.chmod(path, 0o644)
     print("wrote %s (%d characters)" % (path, len(text)))
 
 
